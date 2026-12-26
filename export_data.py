@@ -23,7 +23,10 @@ def read(table,fields,filters):
         batch=r.json()
         output.extend(batch)
         if len(batch)<1000:break
-    if len(output)>=100000:\n        print(f"Warning: {table} export reached maximum rows",flush=True)\n    return output\np1=read("p1_measurements","measured_at,net_power_w",{"location_name":"eq.Fleur en Stef"})
+    if len(output)>=100000:
+        print(f"Warning: {table} export reached maximum rows",flush=True)
+    return output
+p1=read("p1_measurements","measured_at,net_power_w",{"location_name":"eq.Fleur en Stef"})
 solar=read("solar_production","measured_at,power_w",{"inverter_serial":"eq.7E0FC0FE-4B"})
 # Estimate typical house baseload from observed night imports (00:00-05:00).
 # A conservative default is used until enough readings exist.
